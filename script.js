@@ -190,7 +190,7 @@ document.querySelectorAll(".work-video").forEach((video) => {
 });
 
 theaterVideo.addEventListener("error", () => {
-  showVideoError(theaterVideo, "This is a sample frame. Add the approved video file to the path in the README to enable playback.");
+  showVideoError(theaterVideo, "Video unavailable. Add the matching campaign file listed in the README to enable playback.");
 });
 theaterVideo.addEventListener("canplay", () => { theaterMessage.hidden = true; });
 theaterClose.addEventListener("click", () => theater.close());
