@@ -6,9 +6,18 @@ A responsive, single page portfolio for Ahamefula Daniel Odinakachukwu.
 
 Open `index.html` in a browser or deploy the repository root to Vercel. The root contains `index.html`, `style.css`, `script.js`, and `portrait.jpg`.
 
-## Add approved video assets
+## Add campaign media
 
-The selected work cards open local vertical video samples. Add the matching files under `videos/`:
+Each selected work card has its own poster path and matching local video path. Add a distinct 9:16 still for every card under `videos/thumbnails/`:
+
+- `videos/thumbnails/app-demo.jpg`
+- `videos/thumbnails/tech-unboxing.jpg`
+- `videos/thumbnails/daily-routine.jpg`
+- `videos/thumbnails/direct-response.jpg`
+- `videos/thumbnails/product-review.jpg`
+- `videos/thumbnails/grooming-demo.jpg`
+
+Add the matching vertical video clips under `videos/`:
 
 - `videos/app-demo.mp4`
 - `videos/tech-unboxing.mp4`
@@ -17,7 +26,7 @@ The selected work cards open local vertical video samples. Add the matching file
 - `videos/product-review.mp4`
 - `videos/grooming-demo.mp4`
 
-The gallery cards use the profile portrait as a poster and are clearly marked as concepts until approved video samples are added. When a clip is missing, the preview modal explains this without leaving a broken player. The profile image is `portrait.jpg`.
+The poster and video paths are set on each card in `index.html`. Replace those individual files with approved campaign media; the portrait is reserved for the hero and profile. When a clip is missing, the preview modal explains how to add it without leaving a broken player.
 
 ## Portfolio details
 
