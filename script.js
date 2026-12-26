@@ -22,6 +22,64 @@ if ("IntersectionObserver" in window && !reduceMotion) {
   revealItems.forEach((item) => item.classList.add("is-visible"));
 }
 
+const typewriterParagraphs = [...document.querySelectorAll(".hero-about [data-typewriter]")];
+let typewriterStarted = false;
+
+function startTypewriter() {
+  if (typewriterStarted || reduceMotion) return;
+  typewriterStarted = true;
+
+  const paragraphs = typewriterParagraphs.map((paragraph) => {
+    const text = paragraph.textContent;
+    const visibleText = document.createElement("span");
+    const accessibleText = document.createElement("span");
+    visibleText.setAttribute("aria-hidden", "true");
+    accessibleText.className = "visually-hidden";
+    accessibleText.textContent = text;
+    paragraph.replaceChildren(visibleText, accessibleText);
+    return { paragraph, text, visibleText };
+  });
+
+  function typeParagraph(index) {
+    if (index >= paragraphs.length) return;
+    const { paragraph, text, visibleText } = paragraphs[index];
+    let position = 0;
+    paragraph.classList.add("is-typing");
+
+    function typeCharacter() {
+      position += 1;
+      visibleText.textContent = text.slice(0, position);
+      if (position < text.length) {
+        const lastCharacter = text[position - 1];
+        const pause = /[.!?]/.test(lastCharacter) ? 170 : /[,;:]/.test(lastCharacter) ? 85 : 36;
+        window.setTimeout(typeCharacter, pause);
+      } else {
+        paragraph.classList.remove("is-typing");
+        window.setTimeout(() => typeParagraph(index + 1), 220);
+      }
+    }
+
+    typeCharacter();
+  }
+
+  typeParagraph(0);
+}
+
+if (typewriterParagraphs.length && !reduceMotion) {
+  const aboutSection = document.querySelector(".hero-about");
+  if ("IntersectionObserver" in window && aboutSection) {
+    const typewriterObserver = new IntersectionObserver((entries, observer) => {
+      if (entries.some((entry) => entry.isIntersecting)) {
+        observer.disconnect();
+        startTypewriter();
+      }
+    }, { threshold: 0.1 });
+    typewriterObserver.observe(aboutSection);
+  } else {
+    startTypewriter();
+  }
+}
+
 document.querySelectorAll('a[href^="#"]').forEach((link) => {
   link.addEventListener("click", (event) => {
     const target = document.querySelector(link.getAttribute("href"));
